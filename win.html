@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Lost Temple - VICTORY!</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @keyframes goldRain {
+      0% { transform: translateY(-10px) rotate(0deg); opacity:1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity:0; }
+    }
+    .coin {
+      position: fixed;
+      font-size: 1.5rem;
+      animation: goldRain linear forwards;
+      pointer-events: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-card outcome win">
+    <p class="chapter-label">&#9670; Epilogue — Victory &#9670;</p>
+
+    <h1>&#9733; The Heart of Auranthos &#9733;</h1>
+
+    <div class="divider">&#10022; &#10022; &#10022;</div>
+
+    <!-- MULTIMEDIA: image -->
+    <img
+      class="media-frame"
+      src="gem.jpg"
+      alt="A glowing red gemstone glittering in torchlight"
+    >
+
+    <p class="story-text">
+      You race from the chamber, ruby clutched to your chest, the grinding doors
+      scraping your heels as you dive through at the last possible second. <br><br>
+      Breathless and trembling, you emerge into sunlight. The temple rumbles once —
+      a final warning — then falls silent. In your hands, the <em>Heart of Auranthos</em>
+      glows with a warm inner fire, as if alive.<br><br>
+      You have done what no archaeologist before you could achieve. The lost temple
+      has yielded its greatest secret. History will remember <em>Dr. Evelyn Cross</em>.
+    </p>
+
+    <div class="divider">&#9733; &#9733; &#9733;</div>
+
+    <span class="outcome-icon">&#127942;</span>
+
+    <p class="story-text" style="text-align:center; color:#ffd700; font-weight:600; font-size:1.5rem; margin-bottom:0.5rem;">
+      ✓ YOU WIN — The temple's treasure is yours!
+    </p>
+
+    <div class="choices">
+      <a class="btn" href="index.html"><span>&#8635; Play Again</span></a>
+    </div>
+  </div>
+
+  <script>
+    // Coin rain animation for the win screen
+    function spawnCoin() {
+      const coin = document.createElement('span');
+      coin.classList.add('coin');
+      coin.textContent = ['💰','⭐','💎','🏆','✨'][Math.floor(Math.random()*5)];
+      coin.style.left = Math.random() * 100 + 'vw';
+      coin.style.animationDuration = (2 + Math.random() * 3) + 's';
+      coin.style.animationDelay = (Math.random() * 0.5) + 's';
+      document.body.appendChild(coin);
+      setTimeout(() => coin.remove(), 6000);
+    }
+    // Spawn coins for 5 seconds
+    const interval = setInterval(spawnCoin, 150);
+    setTimeout(() => clearInterval(interval), 5000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Lost Temple - The Main Gate</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-card">
+    <p class="chapter-label">&#9670; Chapter 1 — The Main Gate &#9670;</p>
+
+    <h1>The Main Gate</h1>
+
+    <div class="divider">&#10022; &#10022; &#10022;</div>
+
+    
+    <iframe
+      class="media-frame"
+      style="height:200px;"
+      src="gates.jpg"
+      title="Ambient dungeon sounds"
+      frameborder="0"
+      allow="autoplay; encrypted-media"
+      allowfullscreen
+    ></iframe>
+
+    <p class="story-text">
+      You step boldly through the main gate, your torch casting dancing orange light
+      across ancient hieroglyphics. The air smells of stone and rot. Inside, the
+      corridor splits.<br><br>
+      To the <em>left</em>, you hear the faint sound of running water — perhaps a
+      stream cutting through the temple. To the <em>right</em>, you see glittering
+      reflections on the wall, as if something metallic is catching your torchlight.
+    </p>
+
+    <div class="divider">&#10022; &#10022; &#10022;</div>
+
+    <div class="choices">
+      <a class="btn" href="3.html"><span>&#9654; Go left — follow the sound of water</span></a>
+      <a class="btn" href="4.html"><span>&#9654; Go right — investigate the glittering light</span></a>
+      <a class="btn" href="index.html" style="border-color: rgba(201,168,76,0.3); color: rgba(201,168,76,0.4); font-size:0.9rem;"><span>&#8592; Return to start</span></a>
+    </div>
+  </div>
+
+<!-- Background Music -->
+<audio id="bg-music" loop preload="auto">
+  <source src="jungle3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const music = document.getElementById("bg-music");
+  music.volume = 0.35;
+
+  // Auto-play as soon as the page loads (works because user already clicked to get here)
+  music.play().catch(err => {
+    // If autoplay is still blocked, play on first click anywhere
+    document.body.addEventListener("click", () => music.play(), { once: true });
+  });
+
+  // No need to delay navigation — music restarts on each page anyway
+</script>
+
+</body>
+</html>

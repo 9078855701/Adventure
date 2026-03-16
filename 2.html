@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Lost Temple - The Hidden Way</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-card">
+    <p class="chapter-label">&#9670; Chapter 1 — The Hidden Way &#9670;</p>
+
+    <h1>Vines & Secrets</h1>
+
+    <div class="divider">&#10022; &#10022; &#10022;</div>
+
+    <!-- MULTIMEDIA: image -->
+    <img
+      class="media-frame"
+      src="hiddenpath.jpg"
+      alt="Dense jungle vines covering stone ruins"
+    >
+
+    <p class="story-text">
+      Smart thinking. You circle through the dense undergrowth, pushing past thorned
+      vines until you discover a narrow crack in the temple's rear wall — barely wide
+      enough to squeeze through.<br><br>
+      Inside, you find yourself in a small chamber. On a stone altar rests an
+      <em>ancient map</em> and a <em>strange idol</em>. You can only carry one —
+      the crack in the wall is too tight for both.
+    </p>
+
+    <div class="divider">&#10022; &#10022; &#10022;</div>
+
+    <div class="choices">
+      <a class="btn" href="3.html"><span>&#9654; Take the ancient map</span></a>
+      <a class="btn" href="4.html"><span>&#9654; Take the strange idol</span></a>
+      <a class="btn" href="index.html" style="border-color: rgba(201,168,76,0.3); color: rgba(201,168,76,0.4); font-size:0.9rem;"><span>&#8592; Return to start</span></a>
+    </div>
+  </div>
+<!-- Background Music -->
+<audio id="bg-music" loop preload="auto">
+  <source src="jungle2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const music = document.getElementById("bg-music");
+  music.volume = 0.35;
+
+  // Auto-play as soon as the page loads (works because user already clicked to get here)
+  music.play().catch(err => {
+    // If autoplay is still blocked, play on first click anywhere
+    document.body.addEventListener("click", () => music.play(), { once: true });
+  });
+
+  // No need to delay navigation — music restarts on each page anyway
+</script>
+</body>
+</html>

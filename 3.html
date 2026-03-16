@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Lost Temple - The Underground River</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-card outcome loss">
+    <p class="chapter-label">&#9670; Chapter 2 — The Underground River &#9670;</p>
+
+    <h1>Swept Away</h1>
+
+    <div class="divider">&#10022; &#10022; &#10022;</div>
+
+
+    <img
+      class="media-frame"
+      src="https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=700&q=80"
+      alt="Dark underground river rushing through rock"
+    >
+
+    <p class="story-text">
+      You follow the corridor left, descending a mossy staircase. The sound of water
+      grows deafening. You emerge onto a ledge above a fast-moving <em>underground
+      river</em>.<br><br>
+      As you lean forward to peer into the darkness, the ancient stone crumbles
+      beneath your boot. You plunge into the icy black water. The current is
+      merciless — it drags you under, deeper and deeper into the earth's belly.<br><br>
+      The temple has claimed another adventurer.
+    </p>
+
+    <div class="divider">&#10022; &#10022; &#10022;</div>
+
+    <span class="outcome-icon">&#128128;</span>
+
+    <p class="story-text" style="text-align:center; color:#cc2222; font-weight:600; font-size:1.4rem;">
+      ✗ LOSS — You have been swallowed by the river.
+    </p>
+
+    <div class="choices">
+      <a class="btn" href="index.html"><span>&#8635; Try Again from the Beginning</span></a>
+    </div>
+  </div>
+
+<!-- Background Music -->
+<audio id="bg-music" loop preload="auto">
+  <source src="death.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const music = document.getElementById("bg-music");
+  music.volume = 0.35;
+
+  // Auto-play as soon as the page loads (works because user already clicked to get here)
+  music.play().catch(err => {
+    // If autoplay is still blocked, play on first click anywhere
+    document.body.addEventListener("click", () => music.play(), { once: true });
+  });
+
+  // No need to delay navigation — music restarts on each page anyway
+</script>
+
+
+</body>
+</html>
